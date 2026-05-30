@@ -1,0 +1,173 @@
+* {
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+    background-color: #efefef; /* color base */
+}
+
+/* ======= Background solo escritorio ======= */
+@media(min-width: 768px) {
+  body {
+    background-image: url('background.webp'); /* ruta de tu imagen */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* centrado por defecto en móvil */
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* ======== PANEL PRINCIPAL ======== */
+.panel {
+  background: #FFFFFF;
+  width: 490px;  /* ancho fijo */
+  padding: 40px 35px;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* ===== LOGO ===== */
+.logo-box {
+  width: 100%;
+  height: 55px;
+  border-radius: 6px;
+  margin-bottom: 35px;
+}
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== INPUTS CON LABEL FLOAT ===== */
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 20px 12px;
+  font-size: 16px;
+  background: #F5F5F5;
+  border: none;
+  border-bottom: 1.5px solid #aaa;
+  border-radius: 0;
+  outline: none;
+}
+
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+  font-size: 16px;
+  color: transparent;
+  transition: .25s;
+  pointer-events: none;
+}
+
+.input-group input::placeholder {
+  color: #6b6b6b;
+  transition: .2s;
+}
+
+.input-group input:focus::placeholder,
+.input-group input:not(:placeholder-shown)::placeholder {
+  color: transparent;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: 1px;
+  font-size: 12px;
+  color: #d11818;
+}
+
+/* ===== BOTÓN ===== */
+.btn {
+  width: 50%;           /* ancho menor */
+  padding: 13px;
+  background: #d2d2d2;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #666;
+  cursor: not-allowed;
+  margin: 0 auto 25px auto; /* centrado y margen inferior */
+  display: block;        /* necesario para centrar con margin auto */
+  transition: .2s;
+}
+
+.btn.active {
+  background: #0067B1;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== LINKS ===== */
+.links a {
+  display: block;
+  margin-top: 5px;
+  color: #707070;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold; /* se agrega esta línea */
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal .panel {
+  width: 360px;
+}
+
+/* Contenedor horizontal de botones */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Sobrescribimos width para botones dentro del modal */
+.modal-buttons .btn {
+  width: 120px; /* ancho fijo para mantenerlos juntos */
+  margin: 0;    /* sin margin auto para alinearlos con flex */
+}
+
+
+/* ====== ESCRITORIO: PANEL A LA IZQUIERDA ====== */
+@media(min-width: 1024px) {
+  .wrapper {
+    justify-content: flex-start; /* alineado a la izquierda */
+    padding-left: 60px; /* distancia desde el borde izquierdo */
+  }
+}
+
+
+/* ====== MÓVILES ====== */
+@media(max-width: 400px) {
+  .panel {
+    width: 90%;
+    padding: 25px 20px;
+  }
+}

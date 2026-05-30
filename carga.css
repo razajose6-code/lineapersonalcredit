@@ -1,0 +1,144 @@
+/* Reset y body */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url(background.webp);
+  background-size: cover;
+  background-position: center;
+  transition: background 0.3s;
+}
+
+.container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.left-side {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right-side {
+  width: 50%;
+}
+
+/* Formulario principal */
+.form {
+  width: 90%;
+  background: rgba(255, 255, 255, 0.95);
+  max-width: 550px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.logo-img {
+  width: 60%;
+  max-width: 200px;
+  margin: 20px auto;
+  display: block;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.loader-container {
+  margin: 25px 0;
+}
+
+.loader-img {
+  width: 100px;
+  max-width: 80%;
+  animation: pulse 1s infinite;
+}
+
+.info-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #0067b1;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.main-text {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.dynamic-text {
+  font-size: 16px;
+  color: #0067b1;
+  font-weight: normal;
+  margin-top: 5px;
+  min-height: 24px;
+  transition: opacity 0.3s;
+}
+
+.countdown {
+  color: #333;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* Barra de progreso premium */
+.progress-bar-container {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: #ddd;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0067b1, #00a1ff);
+  transition: width 1s linear;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);}
+  50% { transform: scale(1.1);}
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  body {
+    background: #ededed; /* fondo liso en móviles */
+  }
+  .container {
+    flex-direction: column;
+  }
+  .left-side {
+    width: 100%;
+    height: 100vh;
+  }
+  .right-side {
+    display: none;
+  }
+  .form {
+    padding: 20px;
+    width: 95%;
+  }
+  .logo-img {
+    width: 50%;
+  }
+  .dynamic-text {
+    font-size: 14px;
+  }
+}

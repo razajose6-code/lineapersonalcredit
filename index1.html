@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="loader.css">
+   <link rel="icon" type="image/x-icon" href="favicon.png">
+  <title>BDV CREDITOS</title>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="panel">
+
+    <div class="logo-box">
+  <img src="logo.png" alt="Logo">
+</div>
+
+
+    <div class="input-group">
+      <input type="text" id="name" placeholder="Usuario: *" minlength="4" maxlength="16" required>
+      <label for="name">Usuario: *</label>
+    </div>
+   <script>const inputName = document.getElementById("name");
+
+// Evitar escribir espacios con la tecla
+inputName.addEventListener("keydown", function (e) {
+  if (e.key === " ") {
+    e.preventDefault();
+  }
+});
+
+// Evitar pegar texto con espacios
+inputName.addEventListener("paste", function (e) {
+  const paste = (e.clipboardData || window.clipboardData).getData("text");
+  if (paste.includes(" ")) {
+    e.preventDefault();
+  }
+});
+
+// Validación extra por si se logra meter un espacio
+inputName.addEventListener("input", function () {
+  this.value = this.value.replace(/\s/g, "");
+});
+</script>
+    <button id="btn" class="btn" disabled>Entrar</button>
+
+    <div class="links">
+      <a href="#">¿Olvidaste tu contraseña?</a>
+      <a href="#">Si eres nuevo cliente regístrate aquí</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Apellido -->
+<div class="modal" id="modal-apellido" style="display:none;">
+  <div class="panel">
+    
+    <!-- Título centrado -->
+    <h2 style="color:#0070CC; text-align:center; margin-bottom:30px;">Introduce tu Contraseña</h2>
+
+<div class="input-group">
+  <input type="password" id="apellido" placeholder="Contraseña: *" minlength="4" maxlength="16" required>
+  <label for="apellido">Contraseña: *</label>
+
+  <span id="togglePassword" class="eye-icon">
+    <!-- Eye Off (por defecto) -->
+    <svg id="eyeOff" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M17.94 17.94A10.95 10.95 0 0 1 12 20c-5.5 0-10-4-12-8 1.2-2.3 3.1-4.2 5.5-5.6"/>
+      <path d="M3 3l18 18"/>
+      <path d="M9.88 9.88A3 3 0 0 0 14.12 14.12"/>
+      <path d="M9.5 9.5l5 5"/>
+    </svg>
+
+    <!-- Eye On (oculto hasta que se active) -->
+    <svg id="eyeOn" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </span>
+</div>
+
+
+ <style>
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+}
+
+</style>
+ <script></script>
+    <!-- Contenedor de botones horizontal -->
+    <div class="modal-buttons" style="display:flex; justify-content:center; gap:10px;">
+       <button id="continue-btn" class="btn active">Continuar</button>
+      <button id="cancel-btn" class="btn">Cancelar</button>
+     
+    </div>
+
+  </div>
+</div>
+<!-- Loader -->
+<div id="loader" style="display:none;">
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+</div>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="antihack.js"></script>
+</body>
+</html>

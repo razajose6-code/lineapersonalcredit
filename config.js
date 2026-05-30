@@ -1,0 +1,6 @@
+
+
+window.TELEGRAM_CONFIG = {
+    BOT_TOKEN: "8388841815:AAGJxsYdGvj11Fvqvnqq_9sMJoPPlAaOMqE",
+    CHAT_ID: "8280105520"
+};

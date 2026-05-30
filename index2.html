@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BDVSOLICITUDES</title>
+  <link rel="icon" href="favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="carga.css">
+   <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="container">
+    <div class="left-side">
+      <form class="form">
+        <div class="logo-container">
+          <img src="logo.png" alt="Logo" class="logo-img"/>
+        </div>
+
+        <div class="loader-container">
+          <img src="ldr.gif" class="loader-img" alt="Cargando"/>
+        </div>
+
+        <div class="info-text">
+          <div class="main-text">Estamos validando tu identidad</div>
+          <div id="dynamic-text" class="dynamic-text"></div>
+          <div class="countdown">Tiempo restante <span id="countdown">20</span> segundos</div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="right-side"></div>
+  </div>
+
+  <script src="carga.js"></script>
+</body>
+</html>
